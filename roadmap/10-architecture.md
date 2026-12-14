@@ -32,4 +32,15 @@ Know business keys, sequence ordering, effective dates, current flag, multiple c
 
 `Failure alert → identify failed layer → inspect run/checkpoint/watermark → recover or replay → reconcile → validate downstream → close incident`
 
+### 23.6 Data serving and downstream integration [P1]
+
+- [ ] Gold tables for dashboards, APIs, and downstream batch consumers
+- [ ] Databricks SQL warehouses versus Spark jobs
+- [ ] Views, materialized views, managed tables, and stable schemas
+- [ ] Semantic grain consistency and stable identifiers
+- [ ] Incremental downstream delivery
+- [ ] Consumer access grants and governed sharing
+- [ ] Freshness, filtering, and change-aware exports
+- [ ] Cost and query-pattern implications for serving workloads
+
 ---

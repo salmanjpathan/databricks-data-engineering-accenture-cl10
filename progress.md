@@ -2,35 +2,78 @@
 
 [Back to repository](README.md)
 
-## 27. Mastery tracker
+## Status definitions
 
-Use these labels when maintaining your own progress:
+| Status | Definition |
+|---|---|
+| **Not Started** | No focused study or implementation completed |
+| **Learning** | Understands the concept and can explain it |
+| **Practicing** | Can implement with notes or examples |
+| **Interview Ready** | Can explain, code, and answer follow-up questions independently |
+| **Production Ready** | Can troubleshoot, validate, and make trade-off decisions |
 
-- [ ] **Not started** — I have not studied the topic.
-- [ ] **Learning** — I can explain the basic concept.
-- [ ] **Practicing** — I can implement it with guidance.
-- [ ] **Interview ready** — I can explain and code it independently.
-- [ ] **Production ready** — I can troubleshoot it and make design decisions.
+## Priority and target tracker
 
-### Priority tracker
+| Area | Priority | Status | Target |
+|---|---|---|---|
+| PySpark | P0 | **Not Started** | Interview Ready |
+| Advanced SQL | P0 | **Not Started** | Interview Ready |
+| Spark internals | P0 | **Not Started** | Production Ready |
+| Delta Lake | P0 | **Not Started** | Production Ready |
+| Ingestion and Auto Loader | P0 | **Not Started** | Interview Ready |
+| Azure Data Factory | P0/P1 | **Not Started** | Interview Ready |
+| CDC and incremental loads | P0 | **Not Started** | Production Ready |
+| SCD Type 1 and 2 | P0 | **Not Started** | Production Ready |
+| Medallion architecture | P0 | **Not Started** | Interview Ready |
+| Spark performance | P0 | **Not Started** | Production Ready |
+| Lakeflow Jobs and pipelines | P1 | **Not Started** | Interview Ready |
+| Unity Catalog | P1 | **Not Started** | Interview Ready |
+| Structured Streaming / Kafka | P1 | **Not Started** | Working Knowledge |
+| CI/CD and Declarative Automation Bundles | P1 | **Not Started** | Working Knowledge |
+| Production troubleshooting | P0 | **Not Started** | Production Ready |
+| System design | P0/P1 | **Not Started** | Interview Ready |
+| Cost optimization | P1 | **Not Started** | Working Knowledge |
+| Security and networking | P1 | **Not Started** | Working Knowledge |
 
-| Area | Priority | Expected level |
-|---|---|---|
-| Spark architecture and execution | P0 | Interview ready / Production ready |
-| PySpark transformations and windows | P0 | Interview ready |
-| Advanced SQL | P0 | Interview ready |
-| Delta Lake and MERGE | P0 | Production ready |
-| Incremental loads and watermarks | P0 | Production ready |
-| SCD Type 1/2 and CDC | P0 | Production ready |
-| ADF and metadata-driven ingestion | P0/P1 | Interview ready |
-| Auto Loader and file ingestion | P0/P1 | Interview ready |
-| Spark performance and troubleshooting | P0 | Interview ready / Production ready |
-| Medallion architecture | P0 | Interview ready |
-| Lakeflow Jobs / orchestration | P1 | Interview ready |
-| Unity Catalog | P1 | Working knowledge |
-| Structured Streaming / Kafka | P1 | Working knowledge to interview ready |
-| CI/CD and testing | P1 | Working knowledge |
-| Monitoring and recovery | P1 | Interview ready |
-| Advanced networking / DR | P2 | Awareness unless JD requires more |
+## Topic trackers
 
----
+### PySpark
+- [ ] DataFrames and schemas
+- [ ] Filters, transformations, and null handling
+- [ ] Joins and aggregation
+- [ ] Window functions
+- [ ] Nested JSON and arrays
+- [ ] Incremental loads
+- [ ] SCD Type 1 and 2
+- [ ] Reconciliation
+- [ ] Performance and explain plans
+
+### SQL
+- [ ] Complex joins and CTEs
+- [ ] Window functions
+- [ ] Deduplication and latest records
+- [ ] Gaps and islands
+- [ ] Conditional aggregation
+- [ ] Incremental comparison
+- [ ] Reconciliation
+- [ ] MERGE and SCD
+
+### Delta Lake and ingestion
+- [ ] Transaction log and ACID behavior
+- [ ] MERGE and concurrency
+- [ ] Schema enforcement/evolution
+- [ ] Time travel and RESTORE
+- [ ] OPTIMIZE and VACUUM
+- [ ] Change Data Feed
+- [ ] Auto Loader
+- [ ] Idempotent retries
+
+### Production engineering
+- [ ] Spark UI diagnosis
+- [ ] Shuffle and skew
+- [ ] OOM investigation
+- [ ] Reconciliation
+- [ ] Job recovery
+- [ ] Unity Catalog access
+- [ ] Monitoring and alerting
+- [ ] Cost baseline and optimization

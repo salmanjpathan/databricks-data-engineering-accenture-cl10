@@ -17,5 +17,11 @@ Use Azure Databricks documentation as the primary reference for this role. Check
 - [Apache Spark overview on Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/spark/)
 - [Prepare and process data with Azure Databricks — Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-prepare-process-data/)
 - [Azure Data Factory documentation](https://learn.microsoft.com/en-us/azure/data-factory/)
+- [Delta Lake on Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/delta/)
+- [Lakeflow Jobs](https://learn.microsoft.com/en-us/azure/databricks/jobs/)
+- [Lakeflow Spark Declarative Pipelines](https://learn.microsoft.com/en-us/azure/databricks/dlt/)
+- [Declarative Automation Bundles](https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/)
+- [Change Data Feed](https://learn.microsoft.com/en-us/azure/databricks/delta/change-data-feed/)
+- [Delta table constraints](https://learn.microsoft.com/en-us/azure/databricks/delta/constraints/)
 
 ---

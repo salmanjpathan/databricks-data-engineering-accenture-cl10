@@ -135,3 +135,17 @@
 - [ ] Production vs non-production separation
 
 ---
+
+## 22.1 Cost optimization [P1]
+
+- [ ] Establish a baseline for runtime, DBUs, storage, scans, and downstream cost
+- [ ] Right-size clusters from measured utilization
+- [ ] Use job compute or serverless where workload patterns justify it
+- [ ] Configure autoscaling and auto-termination based on actual usage
+- [ ] Avoid repeated full scans and unnecessary caching
+- [ ] Compact small files and reduce shuffle
+- [ ] Choose partitioning and clustering from real query patterns
+- [ ] Separate interactive development from scheduled production workloads
+- [ ] Monitor idle time, failed reruns, and expensive historical scans
+
+---

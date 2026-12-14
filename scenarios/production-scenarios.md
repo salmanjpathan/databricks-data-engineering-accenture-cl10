@@ -71,3 +71,149 @@ Use these to practice explaining the problem, diagnosing root cause, implementin
 52. Need to prove no records were lost. — Control totals, audit table, offsets, reconciliation.
 
 ---
+
+## Detailed scenario walkthroughs
+
+Use these as interview response models. Explain diagnosis, trade-offs, validation,
+and the follow-up risk; do not invent benchmark or production results.
+
+### Scenario: Spark job suddenly becomes slow
+**Problem:** A scheduled job that previously completed within its SLA now takes substantially longer.
+
+**Connected topics:** Spark UI, Catalyst, AQE, shuffle, partitioning, skew, file layout, source and sink I/O.
+
+**Possible root causes:** Volume growth, new skewed keys, small-file explosion, cache eviction, join-cardinality change, storage throttling, or increased shuffle partitions.
+
+**Investigation:** Establish runtime and row-volume baseline. Inspect jobs/stages/tasks, slowest task, shuffle read/write, spill, GC, input size, and executor utilization. Check query plans for accidental broadcasts or expensive joins.
+
+**Solution:** Filter and project earlier, reduce unnecessary shuffles, replace unsafe UDFs, tune broadcast only for small proven dimensions, adjust partition count, compact data, and address skew in the join key.
+
+**Code:** Use `explain(mode="formatted")`, `broadcast(...)` only after size/cardinality evidence, and `repartition(...)` based on measured input and shuffle.
+
+**Validation:** Compare rows, sums/distinct keys, and key-level reconciliation; verify runtime and cost under representative volume.
+
+**Senior-level follow-ups:** Which symptoms indicate CPU, memory, network, or I/O bottlenecks? Why can an apparently larger cluster not improve a skewed stage?
+
+### Scenario: MERGE fails or produces incorrect rows
+**Problem:** A Delta MERGE fails with duplicate match rows or updates the wrong customer/provider record.
+
+**Connected topics:** MERGE, business keys, surrogate keys, deduplication, sequence columns, transaction conflicts.
+
+**Possible root causes:** Duplicate source keys, stale source, wrong join predicate, many-to-many staging, and concurrent writes.
+
+**Investigation:** Count source keys by business key and batch, inspect sequence/effective-date ordering, explain the MERGE predicate, and review transaction history.
+
+**Solution:** Deduplicate and select one row per business key or construct an explicit staged update. Make the join predicate unique and add retry logic only when the write is idempotent.
+
+**Validation:** Source/target key counts, matched/not-matched counts, one-current-row checks, and full reconciliation.
+
+**Senior-level follow-ups:** When is SCD Type 1 more appropriate than Type 2? How do you handle multiple changes for the same key in one batch?
+
+### Scenario: Incorrect watermark
+**Problem:** A rerun skips or reprocesses records because the control-table watermark is updated at the wrong point.
+
+**Connected topics:** Incremental loads, control tables, atomic writes, idempotency, source retention.
+
+**Possible root causes:** Updating the watermark before successful target commit, non-monotonic timestamps, late records, and missing tie-breakers.
+
+**Investigation:** Reconstruct source, Bronze, target, and control-table timestamps. Identify gaps and overlapping ranges.
+
+**Solution:** Commit target and audit/control metadata in a sequenced transaction or recovery pattern. Advance by a bounded value and retain overlap where source delivery is late or non-monotonic.
+
+**Code:** Filter `updated_at > last_watermark` and persist a safe watermark only after a successful write.
+
+**Validation:** Count source rows against accepted, rejected, target, and audit rows for the same batch.
+
+**Senior-level follow-ups:** Is exact-once possible for a database/API source, or is idempotency plus reconciliation the stronger guarantee?
+
+### Scenario: Auto Loader duplicates or misses files
+**Problem:** Files appear twice or are not discovered after a restart.
+
+**Connected topics:** Auto Loader, checkpointing, file notifications/listing, schema location, duplicate delivery, atomic file arrival.
+
+**Possible root causes:** Files renamed or overwritten, checkpoint lost, schema location mismatch, incomplete upload, or non-atomic delivery.
+
+**Investigation:** Check source delivery timestamps, checkpoint state, cloud file events, rescued data, and target duplicates.
+
+**Solution:** Deliver files atomically, use stable file identities and business keys, preserve/secure checkpoint and schema locations, and deduplicate in silver.
+
+**Validation:** Compare unique file/checkpoint IDs, source counts, target count, and rerun behavior.
+
+**Senior-level follow-ups:** What is the difference between exactly once file discovery and exactly once business-record delivery?
+
+### Scenario: Kafka lag increases
+**Problem:** The streaming pipeline cannot keep pace with incoming events.
+
+**Connected topics:** Kafka/Event Hubs partitions, throughput, micro-batches, state, checkpoint, compute, sink capacity.
+
+**Possible root causes:** Uneven partitions, skewed keys, expensive transformations, state growth, small micro-batches, Delta sink contention, or undersized compute.
+
+**Investigation:** Compare input and processing rates, input lag, batch duration, partition distribution, shuffle, state size, and sink write duration.
+
+**Solution:** Improve partition keys and producer distribution, optimize transformations and state cleanup, batch appropriately, reduce wide/shuffle operations, and scale the query based on measured bottlenecks.
+
+**Validation:** Lag trend, processing rate versus input rate, state size, error count, and end-to-end record reconciliation.
+
+**Senior-level follow-ups:** How does event-time watermarking differ from processing time? Which guarantees do checkpoints provide?
+
+### Scenario: Unity Catalog access failure
+**Problem:** The notebook can see the workspace but cannot read or write a table or storage location.
+
+**Connected topics:** Workspace catalog binding, privileges, ownership, storage credentials, external locations, RBAC/ACL, identity.
+
+**Possible root causes:** Missing `USE CATALOG`/`USE SCHEMA`/`SELECT`/`MODIFY`, wrong job identity, missing external location binding, or cloud IAM failure.
+
+**Investigation:** Record the interactive and job identities, catalog hierarchy, effective grants, storage credential/external location, and exact failing operation.
+
+**Solution:** Apply least-privilege grants to the required identities/groups and repair the storage credential/external location or cloud IAM separately.
+
+**Validation:** Test read/write as the job identity in a non-production target and verify audit/log evidence.
+
+**Senior-level follow-ups:** When would managed storage be preferable to external storage? How does service principal ownership differ from user ownership?
+
+### Scenario: SCD Type 2 receives multiple changes
+**Problem:** One source batch contains several updates for a provider/customer key.
+
+**Connected topics:** Event ordering, deduplication, effective dates, merge staging, late data.
+
+**Possible root causes:** Missing source sequence, same effective timestamp, duplicate changes, or a MERGE that cannot infer intermediate history.
+
+**Investigation:** Compare source sequence and effective timestamps; identify duplicate business keys and conflicting values.
+
+**Solution:** Deduplicate deterministically, sort changes, build intermediate or final versions, close current rows, and insert ordered history.
+
+**Validation:** One current row per key, no effective-date overlap, correct source sequence, and key-level reconciliation.
+
+**Senior-level follow-ups:** How should retroactive corrections differ from forward-effective changes?
+
+### Scenario: Production deployment breaks a schema
+**Problem:** A deployment succeeds but a downstream transform fails or interprets a column differently.
+
+**Connected topics:** CI/CD, contracts, schema evolution, integration tests, rollout/rollback.
+
+**Possible root causes:** Column rename/type change, missing downstream field, incompatible merge predicate, or environment-specific configuration.
+
+**Investigation:** Review release diff, Delta history, data-quality contracts, and failing downstream plans/logs.
+
+**Solution:** Add backward-compatible schema contracts, test sample edge cases, rollout bronze/silver/downstream dependencies, and restore or backfill only when safe.
+
+**Validation:** Schema, row counts, key reconciliation, data-quality thresholds, and downstream smoke test.
+
+**Senior-level follow-ups:** What can be deployed independently, and what needs an atomic multi-layer rollout?
+
+### Scenario: Monthly compute cost increases
+**Problem:** Platform cost rises without a corresponding increase in business value or volume.
+
+**Connected topics:** Cost/DBU usage, cluster sizing, idle time, failed jobs, full scans, caching, small files.
+
+**Possible root causes:** Oversized always-on clusters, duplicate scheduled runs, unnecessary full rescans, small files, broad cache use, or an inefficient serving query.
+
+**Investigation:** Baseline runtime and cost by job/user, scan size, shuffle, idle time, reruns, cluster mode, and source/target volume.
+
+**Solution:** Right-size or isolate workloads, tune scheduling/concurrency, use autoscaling/auto-termination where appropriate, remove unnecessary full scans, compact files, and optimize serving queries.
+
+**Validation:** Cost/runtime/row-volume baseline, output correctness, and no SLA regression.
+
+**Senior-level follow-ups:** Do you optimize cost, latency, resilience, or all three? How do you avoid cost measures creating correctness risk?
+
+---

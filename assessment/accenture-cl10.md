@@ -51,4 +51,13 @@ The assessment instructions you shared also stated that sections cannot be revis
 
 **Interview expectation:** Be able to explain a concept, show how you implemented it, describe a production issue, and justify the solution. Do not claim hands-on experience with a feature unless you have actually used it.
 
+## Timed practice resources
+
+- [Mock assessment questions](mock-assessment.md)
+- [PySpark coding practice](../examples/pyspark/practice-list.md)
+- [Advanced SQL practice](../examples/sql/README.md)
+- [Production scenarios](../scenarios/production-scenarios.md)
+
+The actual employer invitation takes precedence if the format or timing changes.
+
 ---

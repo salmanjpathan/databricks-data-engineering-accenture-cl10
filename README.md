@@ -26,6 +26,8 @@ This repository turns a complete Databricks data engineering syllabus into focus
 
 > **Study scope:** Databricks, Apache Spark, PySpark, SQL, Delta Lake, ingestion, ETL/ELT, orchestration, governance, Azure integration, streaming, testing, and production support.
 
+**Primary objective:** prepare for the Accenture Custom Software Engineer / Databricks Engineer CL10 role while building data engineering knowledge suitable for 3–5 years experience positions.
+
 ---
 
 ## Choose your starting point
@@ -80,6 +82,7 @@ flowchart LR
     G --> H["Unity Catalog"]
     H --> I["Streaming"]
     I --> J["CI/CD + Operations"]
+    J --> K["Serving + Cost"]
 ```
 
 Detailed preparation phases:
@@ -112,15 +115,22 @@ Add solved examples using this repeatable format:
 
 Start with these high-value areas:
 
-- [x] Write PySpark transformations and window functions
-- [x] Solve advanced SQL patterns
-- [x] Explain Spark jobs, stages, shuffles, skew, and AQE
-- [x] Implement Delta MERGE and incremental loads
-- [x] Explain SCD Type 1 and Type 2
-- [x] Trace a pipeline from source to Gold
-- [x] Diagnose retries, duplicates, data loss, and failed jobs
-- [x] Discuss security, Unity Catalog, and storage access
-- [x] Present measurable project outcomes
+- [ ] Write PySpark transformations and window functions
+- [ ] Solve advanced SQL patterns
+- [ ] Explain Spark jobs, stages, shuffles, skew, and AQE
+- [ ] Implement Delta MERGE and incremental loads
+- [ ] Explain SCD Type 1 and Type 2
+- [ ] Trace a pipeline from source to Gold
+- [ ] Diagnose retries, duplicates, data loss, and failed jobs
+- [ ] Discuss security, Unity Catalog, and storage access
+- [ ] Present measurable project outcomes
+
+Additional preparation resources:
+
+- [Accenture CL10 assessment preparation](assessment/accenture-cl10.md)
+- [Mock assessment questions](assessment/mock-assessment.md)
+- [Project walkthrough checklist](assessment/project-walkthrough.md)
+- [Production scenario bank](scenarios/production-scenarios.md)
 
 Use the [study progress tracker](progress.md) to record progress against these topics.
 

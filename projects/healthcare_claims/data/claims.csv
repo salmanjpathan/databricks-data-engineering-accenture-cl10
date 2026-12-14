@@ -1,0 +1,5 @@
+claim_id,patient_id,provider_id,service_date,amount,status
+C1001,P001,PROV101,2026-01-05,120.50,approved
+C1002,P002,PROV102,2026-01-06,75.00,submitted
+C1003,P003,PROV101,2026-01-08,-10.00,approved
+C1004,P004,PROV999,2026-01-09,200.00,denied

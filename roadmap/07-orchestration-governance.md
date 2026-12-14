@@ -39,6 +39,15 @@
 - [ ] External orchestrator integration
 - [ ] Choose based on dependency management, maintainability, monitoring, and operational ownership
 
+### 14.4 Lakeflow and Declarative Automation
+- [ ] Lakeflow Spark Declarative Pipelines replace older DLT terminology in current documentation
+- [ ] Declarative Automation Bundles replace older Databricks Asset Bundles terminology
+- [ ] Bundle concepts: targets, variables, resources, and environment-specific configuration
+- [ ] Separate source code, configuration, and deployment targets
+- [ ] Deploy jobs and pipelines through reviewable configuration
+- [ ] Validate artifacts and smoke-test a target environment
+- [ ] Use service principals or workload identity for automation
+
 ---
 
 ## 15. Unity Catalog and data governance [P1]

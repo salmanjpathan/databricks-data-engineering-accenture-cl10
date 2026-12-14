@@ -1,0 +1,16 @@
+{
+  "project": "fictional_healthcare_claims",
+  "catalog": "<catalog>",
+  "schema": "<schema>",
+  "source": {
+    "claims": "claims.csv",
+    "providers": "providers.csv"
+  },
+  "batch_id": "<batch_id>",
+  "watermark_column": "updated_at",
+  "scd_current_column": "is_current",
+  "quality": {
+    "maximum_negative_amount_ratio": 0.0,
+    "minimum_reconciliation_match_ratio": 1.0
+  }
+}
